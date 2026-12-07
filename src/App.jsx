@@ -3,12 +3,36 @@ import NewProject from "./components/NewProject";
 import NoProjectSelected from "./components/NoProjectSelected";
 import Sidebar from "./components/Sidebar";
 
+
 function App() {
-  const [selectedProject, setSelectedProject] = useState(false);
+  const [projectsState, setProjectState] = useState({
+    selectedProjectId: undefined,
+    projects: []
+  });
+
+  function handleStartAddProject() {
+    setProjectState(prevState => {
+      return {
+        selectedProjectId: null,
+        projects: prevState.projects
+      }
+    })
+  }
+
+  let content;
+
+  // undefined = no project selected
+  // null = adding a new project
+  if(projectsState.selectedProjectId === undefined) {
+    content = <NoProjectSelected onStartAddProject={handleStartAddProject} />
+  } else if(projectsState.selectedProjectId === null) {
+    content = <NewProject />
+  }
+
   return (
     <main className="h-screen my-8 flex gap-8">
-      <Sidebar title="Projects" />
-      {selectedProject ? <NewProject /> : <NoProjectSelected />}
+      <Sidebar title="Projects" onStartAddProject={handleStartAddProject} />
+      {content}
     </main>
   );
 }
