@@ -19,6 +19,29 @@ function App() {
     })
   }
 
+  function handleAddProject(projectData){
+    setProjectState(prevState => {
+      const newProject = {
+        ...projectData,
+        id: prevState.projects.length + 1
+      };
+      return {
+        ...prevState,
+        selectedProjectId: undefined,
+        projects: [...prevState.projects, newProject]
+      }
+    })
+  }
+
+  function handleCreationCancel(){
+    setProjectState(prevState => {
+      return {
+        ...prevState,
+        selectedProjectId: undefined
+      }
+    })
+  }
+
   let content;
 
   // undefined = no project selected
@@ -26,12 +49,14 @@ function App() {
   if(projectsState.selectedProjectId === undefined) {
     content = <NoProjectSelected onStartAddProject={handleStartAddProject} />
   } else if(projectsState.selectedProjectId === null) {
-    content = <NewProject />
+    content = <NewProject onAdd={handleAddProject} onCancel={handleCreationCancel} />
+  } else if(projectsState.selectedProjectId) {
+    content = <p>Project {projectsState.selectedProjectId} selected</p>
   }
 
   return (
     <main className="h-screen my-8 flex gap-8">
-      <Sidebar title="Projects" onStartAddProject={handleStartAddProject} />
+      <Sidebar title="Projects" onStartAddProject={handleStartAddProject} projects={projectsState.projects} />
       {content}
     </main>
   );
