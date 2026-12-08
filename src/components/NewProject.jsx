@@ -21,7 +21,8 @@ export default function NewProject({ onAdd, onCancel }) {
         onAdd({
             title: enteredTitle,
             description: enteredDescription,
-            dueDate: enteredDueDate
+            dueDate: enteredDueDate,
+            tasks: []
         })
     }
 

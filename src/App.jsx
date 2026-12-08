@@ -62,7 +62,23 @@ function App() {
     })
   }
 
-  let content = <Project project={projectsState.projects.find(p => p.id === projectsState.selectedProjectId)} onDelete={handleDeleteProject} />
+  function handleAddTask(task) {
+    setProjectState((prevState) => ({
+      ...prevState,
+      projects: prevState.projects.map((project) =>
+        project.id === prevState.selectedProjectId
+          ? { ...project, tasks: [...project.tasks, task] }
+          : project
+      ),
+    }));
+  }
+
+
+  let content = <Project 
+                  project={projectsState.projects.find(p => p.id === projectsState.selectedProjectId)} 
+                  onDelete={handleDeleteProject} 
+                  onAddTask={handleAddTask}
+                />
 
   // undefined = no project selected
   // null = adding a new project
