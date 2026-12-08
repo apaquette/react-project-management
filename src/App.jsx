@@ -67,7 +67,18 @@ function App() {
       ...prevState,
       projects: prevState.projects.map((project) =>
         project.id === prevState.selectedProjectId
-          ? { ...project, tasks: [...project.tasks, task] }
+          ? { ...project, tasks: [...project.tasks, {name: task, id: project.tasks.length+1}] }
+          : project
+      ),
+    }));
+  }
+
+  function handleDeleteTask(id){
+    setProjectState((prevState) => ({
+      ...prevState,
+      projects: prevState.projects.map((project) =>
+        project.id === prevState.selectedProjectId
+          ? { ...project, tasks: project.tasks.filter((task) => task.id !== id) }
           : project
       ),
     }));
@@ -78,6 +89,7 @@ function App() {
                   project={projectsState.projects.find(p => p.id === projectsState.selectedProjectId)} 
                   onDelete={handleDeleteProject} 
                   onAddTask={handleAddTask}
+                  onDeleteTask={handleDeleteTask}
                 />
 
   // undefined = no project selected

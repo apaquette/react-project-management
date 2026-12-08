@@ -1,7 +1,7 @@
 import Button from "./Button";
 import Tasks from "./Tasks"
 
-export default function Project({ project, onDelete, onAddTask }) {
+export default function Project({ project, onDelete, onAddTask, onDeleteTask }) {
     const formattedDate = new Date(project.dueDate).toLocaleDateString('en-US', {
         year: 'numeric',
         month: 'short',
@@ -17,7 +17,7 @@ export default function Project({ project, onDelete, onAddTask }) {
             <p className="mb-4 text-stone-400">{formattedDate}</p>
             <p className="text-stone-600 whitespace-pre-wrap">{project.description}</p>
         </header>
-        <Tasks onAddTask={onAddTask} tasks={project.tasks} />
+        <Tasks onAdd={onAddTask} onDelete={onDeleteTask} tasks={project.tasks} />
     </div>
     );
 }

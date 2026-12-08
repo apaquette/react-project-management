@@ -1,7 +1,7 @@
 import Button from "./Button";
 import { useState } from "react";
 
-export default function NewTask({onAddTask}){
+export default function NewTask({onAdd}){
     const [enteredTask, setEnteredTask] = useState();
 
     function handleChange(event){
@@ -9,7 +9,7 @@ export default function NewTask({onAddTask}){
     }
 
     function handleAddTask(){
-        onAddTask(enteredTask);
+        onAdd(enteredTask);
         setEnteredTask('');
     }
 
