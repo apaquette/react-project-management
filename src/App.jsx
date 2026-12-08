@@ -43,16 +43,16 @@ function App() {
     })
   }
 
-  function handleSelectProject(projectId){
+  function handleSelectProject(id){
     setProjectState(prevState => {
       return {
         ...prevState,
-        selectedProjectId: projectId
+        selectedProjectId: id
       }
     })
   }
 
-  let content;
+  let content = <Project project={projectsState.projects.find(p => p.id === projectsState.selectedProjectId)} onClose={handleProjectDeselection} />
 
   // undefined = no project selected
   // null = adding a new project
@@ -60,8 +60,6 @@ function App() {
     content = <NoProjectSelected onStartAddProject={handleStartAddProject} />
   } else if(projectsState.selectedProjectId === null) {
     content = <NewProject onAdd={handleAddProject} onCancel={handleProjectDeselection} />
-  } else if(projectsState.selectedProjectId) {
-    content = <Project project={projectsState.projects.find(p => p.id === projectsState.selectedProjectId)} onClose={handleProjectDeselection} />
   }
 
   return (
@@ -71,6 +69,7 @@ function App() {
         onStartAddProject={handleStartAddProject} 
         projects={projectsState.projects} 
         onSelectProject={handleSelectProject}
+        selectedProjectId={projectsState.selectedProjectId}
       />
       {content}
     </main>
