@@ -7,7 +7,7 @@ export default function Project({ project, onDelete }) {
         day: 'numeric'
     });
     return (
-    <div className="mt-24 text-center w-2/3">
+    <div className="mt-24 w-2/3">
         <header className="pb-4 mb-4 border-b-2 border-stone-300">
             <div className="flex items-center justify-between">
                 <h1 className="text-3xl font-bold text-stone-600 mb-2">{project.title}</h1>
