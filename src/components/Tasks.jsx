@@ -9,16 +9,16 @@ export default function Tasks({tasks, onAdd, onDelete}){
         <NewTask onAdd={onAdd} />
         {tasks.length <= 0 && <p className="text-stone-800 my-4">This project does not have any tasks yet.</p>}
         {tasks.length > 0 && 
-        <ul>
+        <ul className="p-4 mt-8 rounded-md bg-stone-100">
             {tasks.map((task) => (
                 <li 
                     key={task.id}
-                    className="flex justify-between my-4"
+                    className="flex justify-between"
                 >
                     <span>
                         {task.name}
                     </span>
-                    <Button onClick={() => onDelete(task.id)}>Clear</Button>
+                    <Button danger onClick={() => onDelete(task.id)}>Clear</Button>
                 </li>
             ))}
         </ul>}
