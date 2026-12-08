@@ -24,7 +24,7 @@ function App() {
     setProjectState(prevState => {
       const newProject = {
         ...projectData,
-        id: prevState.projects.length + 1
+        id: crypto.randomUUID()
       };
       return {
         ...prevState,
@@ -63,11 +63,15 @@ function App() {
   }
 
   function handleAddTask(task) {
+    const newTask ={
+      name: task,
+      id: crypto.randomUUID()
+    };
     setProjectState((prevState) => ({
       ...prevState,
       projects: prevState.projects.map((project) =>
         project.id === prevState.selectedProjectId
-          ? { ...project, tasks: [...project.tasks, {name: task, id: project.tasks.length+1}] }
+          ? { ...project, tasks: [...project.tasks, newTask] }
           : project
       ),
     }));
