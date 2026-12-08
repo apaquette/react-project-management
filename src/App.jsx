@@ -52,7 +52,17 @@ function App() {
     })
   }
 
-  let content = <Project project={projectsState.projects.find(p => p.id === projectsState.selectedProjectId)} onClose={handleProjectDeselection} />
+  function handleDeleteProject(){
+    setProjectState(prevState => {
+      return{
+        ...prevState,
+        selectedProjectId: undefined,
+        projects: prevState.projects.filter((project) => project.id !== prevState.selectedProjectId),
+      }
+    })
+  }
+
+  let content = <Project project={projectsState.projects.find(p => p.id === projectsState.selectedProjectId)} onDelete={handleDeleteProject} />
 
   // undefined = no project selected
   // null = adding a new project
