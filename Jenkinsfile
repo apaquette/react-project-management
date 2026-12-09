@@ -75,6 +75,7 @@ pipeline {
                         podman build \
                           --pull=always \
                           --format oci \
+                          --uts=host \
                           --tag "$IMAGE_TAG" \
                           .
 
