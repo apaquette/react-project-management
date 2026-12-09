@@ -1,5 +1,7 @@
 pipeline {
-    agent any
+    agent {
+        label 'homelab-podman'
+    }
 
     options {
         skipDefaultCheckout(true)
